@@ -49,9 +49,15 @@ def validate_entry(text):
 
 
 def write_entry(text):
-    """Write the entry plus one trailing newline to the output file."""
+    """Write the entry plus one trailing newline to the output file.
+
+    The output directory is created world-readable and the file is
+    chmodded 0644, because the collector reads outputs as a
+    different user than the one this program runs as.
+    """
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(output_dir, exist_ok=True)
+    os.chmod(output_dir, 0o755)
     output_path = os.path.join(output_dir, "entry.txt")
     old_umask = os.umask(0o022)
     try:
